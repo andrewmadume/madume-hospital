@@ -90,7 +90,7 @@ Do not send medical records, diagnoses, prescriptions, results or any confidenti
 
 ## Cloudflare Pages deployment
 
-Current state: deployed and verified on Cloudflare Pages at https://madume-hospital.pages.dev/. The existing GitHub repository is connected, production branch is main, automatic deployments are enabled, build command is npm run build, output directory is dist, and NODE_VERSION is 24. All 44 page routes and 17 assets were checked over HTTPS; the custom 404 and security headers passed. Live browser filtering, gallery, FAQ and contact validation passed without console errors or warnings.
+Current state: deployed and verified on Cloudflare Pages at https://madume-hospital.pages.dev/. The existing GitHub repository is connected, production branch is main, automatic deployments are enabled, build command is npm run build, output directory is dist, and the verified Cloudflare build used Node 22.23.4. All 44 page routes and 17 assets were checked over HTTPS; the custom 404 and security headers passed. Live browser filtering, gallery, FAQ and contact validation passed without console errors or warnings.
 
 1. Sign in at https://dash.cloudflare.com/ and open Workers & Pages.
 2. Create an application, select Pages and connect the existing GitHub repository andrewmadume/madume-hospital. Grant access to that repository if requested.
