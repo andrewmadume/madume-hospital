@@ -66,7 +66,7 @@ Development runs on http://127.0.0.1:5173 and production preview on http://127.0
 
 Edit the hospital object in src/data.ts. Empty telephone, email, address, hours and visitingHours fields intentionally display awaiting-confirmation messages. Supply only verified details. Never use fictitious phone numbers, email addresses or street addresses. The hospital emergency telephone remains unpublished; add any future emergency UI only after explicit verification.
 
-Set hospital.siteUrl to the actual verified HTTPS deployment URL when it is known. A subsequent build generates canonical links and sitemap.xml. Before public search launch, review all content, update index.html robots metadata to index, follow, update public/robots.txt and add the actual sitemap URL. The preview defaults are deliberate. No Hospital structured data is emitted while hospital identity and location are unverified; add verified structured data during operational launch, without inventing addresses or clinical services.
+hospital.siteUrl is configured as https://madume-hospital.pages.dev. The build generates canonical links, absolute Open Graph image/URL metadata and sitemap.xml. Before public search launch, review all content, update index.html robots metadata to index, follow, update public/robots.txt and add the actual sitemap URL. The preview defaults are deliberate. No Hospital structured data is emitted while hospital identity and location are unverified; add verified structured data during operational launch, without inventing addresses or clinical services.
 
 ## Services and departments
 
@@ -90,7 +90,7 @@ Do not send medical records, diagnoses, prescriptions, results or any confidenti
 
 ## Cloudflare Pages deployment
 
-Current state: deployment preparation complete; Cloudflare account authentication is required. No public URL is claimed until a successful deployment has been observed and tested.
+Current state: deployed and verified on Cloudflare Pages at https://madume-hospital.pages.dev/. The existing GitHub repository is connected, production branch is main, automatic deployments are enabled, build command is npm run build, output directory is dist, and NODE_VERSION is 24. All 44 page routes and 17 assets were checked over HTTPS; the custom 404 and security headers passed. Live browser filtering, gallery, FAQ and contact validation passed without console errors or warnings.
 
 1. Sign in at https://dash.cloudflare.com/ and open Workers & Pages.
 2. Create an application, select Pages and connect the existing GitHub repository andrewmadume/madume-hospital. Grant access to that repository if requested.

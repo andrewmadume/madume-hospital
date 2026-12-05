@@ -1,6 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 import { Stethoscope, Siren, Users, BedDouble, Baby, HeartPulse, Scissors, Microscope, ScanLine, Pill, Smile, Activity, HandHeart } from 'lucide-react';
-export const hospital = { name: 'Madume Hospital', slogan: 'Your Health. Our Priority.', socialLinks: [] as {label:string;url:string}[], telephone: '', email: '', address: '', hours: '', visitingHours: '', emergencyTelephone: '', siteUrl: '', servicesConfirmed: false };
+export const hospital = { name: 'Madume Hospital', slogan: 'Your Health. Our Priority.', socialLinks: [] as {label:string;url:string}[], telephone: '', email: '', address: '', hours: '', visitingHours: '', emergencyTelephone: '', siteUrl: 'https://madume-hospital.pages.dev', servicesConfirmed: false };
 export const emergencyNotice = 'For medical emergencies, contact your local emergency services or attend the nearest appropriate emergency facility. This website is not monitored as an emergency communication channel.';
 export const privacyWarning = 'For your privacy, please do not include medical records, diagnoses, prescriptions, test results or other confidential health information in this general enquiry form.';
 export type Service = {slug:string; name:string; category:string; icon:LucideIcon; description:string; items:string[]; confirmed:boolean};

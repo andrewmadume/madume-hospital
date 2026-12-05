@@ -27,9 +27,14 @@ The normal Vite development server was attempted, but native esbuild dependency 
 - Target repository: https://github.com/andrewmadume/madume-hospital
 - Target branch: main.
 - Cloudflare Pages configuration: React (Vite), npm run build, dist output, repository root, Node 24.
-- Cloudflare dashboard opened to its sign-in screen. No Cloudflare account session or deployment credentials were available.
-- Deployment is pending authentication. No public website URL or live HTTPS verification is claimed.
-- Detailed account connection and deployment instructions are in README.md.
+- Cloudflare Pages deployed successfully from the connected GitHub main branch. Automatic deployments are enabled.
+- Verified public HTTPS URL: https://madume-hospital.pages.dev/
+- Initial successful deployment: f506207e-6aa9-4264-9433-1b1969a71ad9, source commit 3aa51f2a49b7c85014704170e1a6649fe962e9f2.
+- Live HTTP verification: all 44 unique page routes and 17 assets returned 200; JPEG and WOFF2 signatures passed.
+- Security headers verified: CSP, nosniff, DENY framing, referrer policy and permissions policy. Unknown route returned the custom 404 with HTTP 404.
+- Live browser checks: service and department filters, gallery next/close, FAQ expansion and contact required-field validation passed. No console errors or warnings were observed.
+- Canonical URL, Open Graph URLs and sitemap are configured for the verified public hostname.
+- Detailed live verification evidence is saved in outputs/live-verification.json in the delivery workspace. Deployment/editing instructions are in README.md.
 
 ## Content approval still required
 

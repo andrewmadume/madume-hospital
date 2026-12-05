@@ -20,7 +20,7 @@ const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"',
 for(const r of routes){
  const html=renderToString(React.createElement(StaticRouter,{location:r.url},React.createElement(App)));
  let output=template.replace('<div id="root"></div>','<div id="root">'+html+'</div>').replace(/<title>.*?<\/title>/,'<title>'+escape(r.title)+' | Madume Hospital</title>').replace(/<meta name="description" content="[^"]*"\s*\/?>/,'<meta name="description" content="'+escape(r.description)+'"/>').replace(/<meta property="og:title" content="[^"]*"\s*\/?>/,'<meta property="og:title" content="'+escape(r.title)+' | Madume Hospital"/>').replace(/<meta property="og:description" content="[^"]*"\s*\/?>/,'<meta property="og:description" content="'+escape(r.description)+'"/>');
- if(hospital.siteUrl)output=output.replace('</head>','<link rel="canonical" href="'+escape(new URL(r.url,hospital.siteUrl).href)+'"/></head>');
+ if(hospital.siteUrl){const url=escape(new URL(r.url,hospital.siteUrl).href);output=output.replace('</head>','<link rel="canonical" href="'+url+'"/><meta property="og:url" content="'+url+'"/></head>').replace(/<meta property="og:image" content="[^"]*"\s*\/?>/,'<meta property="og:image" content="'+escape(new URL('/images/consultation.jpg',hospital.siteUrl).href)+'"/>');}
  const destination=path.join('dist',r.url,'index.html');await mkdir(path.dirname(destination),{recursive:true});await writeFile(destination,output);
  if(r.url!=='/')await writeFile(path.join('dist',r.url+'.html'),output);
 }
