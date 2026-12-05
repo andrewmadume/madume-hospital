@@ -1,0 +1,29 @@
+// @vitest-environment jsdom
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
+import App, { buildMailto, ContactForm } from './App';
+import { hospital } from './data';
+const originalEmail=hospital.email;
+beforeEach(()=>{vi.spyOn(window,'scrollTo').mockImplementation(()=>{});HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','')};HTMLDialogElement.prototype.close=function(){this.removeAttribute('open')};});
+afterEach(()=>{cleanup();vi.restoreAllMocks();hospital.email=originalEmail;});
+const page=(route:string)=>render(<MemoryRouter initialEntries={[route]}><App/></MemoryRouter>);
+describe('service and department discovery',()=>{
+ it('combines a category and service search and resets empty results',async()=>{const user=userEvent.setup();page('/services');await user.selectOptions(screen.getByRole('combobox'),'Diagnostics');expect(screen.getByText('2 services · proposed directory')).toBeTruthy();await user.type(screen.getByPlaceholderText('Search services…'),'radiology');expect(screen.getByText('1 services · proposed directory')).toBeTruthy();await user.type(screen.getByPlaceholderText('Search services…'),'zzz');expect(screen.getByText('No matching services')).toBeTruthy();await user.click(screen.getByRole('button',{name:'Clear filters'}));expect(screen.getByText('13 services · proposed directory')).toBeTruthy();});
+ it('filters departments by a proposed area of care',async()=>{page('/departments');await userEvent.type(screen.getByPlaceholderText('Search departments…'),'maternity');expect(screen.getByText('1 departments · proposed directory')).toBeTruthy();});
+});
+describe('gallery',()=>{
+ it('filters images, opens a modal, advances and restores focus on close',async()=>{const user=userEvent.setup();page('/gallery');const trigger=screen.getByRole('button',{name:'Enlarge A welcoming healthcare environment'});await user.click(trigger);expect(screen.getByRole('dialog').getAttribute('open')).toBe('');await user.click(screen.getByRole('button',{name:'Next image'}));expect(screen.getByRole('dialog').getAttribute('aria-label')).toBe('A conversation that starts with listening');await user.click(screen.getByRole('button',{name:'Close image'}));expect(document.activeElement).toBe(trigger);await user.click(screen.getByRole('button',{name:'Hospital Exterior'}));expect(screen.getByText('Hospital photographs coming soon.')).toBeTruthy();});
+});
+describe('general enquiry',()=>{
+ it('rejects missing or invalid required information',async()=>{render(<ContactForm/>);await userEvent.click(screen.getByRole('button',{name:'Prepare Email Enquiry'}));expect(screen.getByRole('alert').textContent).toContain('required fields');});
+ it('never prepares a recipient without a verified email',async()=>{render(<ContactForm/>);const user=userEvent.setup();await user.type(screen.getByLabelText(/Full name/),'Alex Example');await user.type(screen.getByLabelText(/Email address/),'alex@example.com');await user.selectOptions(screen.getByRole('combobox'),'General information');await user.type(screen.getByLabelText(/^Subject/),'General question');await user.type(screen.getByLabelText(/^General message/),'Where will confirmed contact details appear?');await user.click(screen.getByRole('checkbox'));await user.click(screen.getByRole('button',{name:'Prepare Email Enquiry'}));expect(screen.getByRole('alert').textContent).toContain('No enquiry has been sent or stored');expect(screen.queryByRole('link',{name:'Open My Email Application'})).toBeNull();});
+ it('creates an encoded mailto draft and requires a separate open action',async()=>{hospital.email='verified@example.com';render(<ContactForm/>);const user=userEvent.setup();await user.type(screen.getByLabelText(/Full name/),'Alex');await user.type(screen.getByLabelText(/Email address/),'alex@example.com');await user.selectOptions(screen.getByRole('combobox'),'General information');await user.type(screen.getByLabelText(/^Subject/),'Hours & location');await user.type(screen.getByLabelText(/^General message/),'A general enquiry.');await user.click(screen.getByRole('checkbox'));await user.click(screen.getByRole('button',{name:'Prepare Email Enquiry'}));const link=screen.getByRole('link',{name:'Open My Email Application'});expect(link.getAttribute('href')).toContain('mailto:verified@example.com?subject=Hours%20%26%20location');expect(link.getAttribute('href')).toContain('%0A');});
+ it('escapes subject delimiters and body content',()=>{const result=buildMailto('verified@example.com',{subject:'Question & bcc=other',name:'Alex',email:'a@example.com',phone:'',category:'General',message:'Hello & goodbye'});expect(result).toContain('Question%20%26%20bcc%3Dother');expect(result).not.toContain('&bcc=');});
+});
+describe('navigation and page coverage',()=>{
+ it('opens mobile navigation and updates active page',async()=>{page('/');await userEvent.click(screen.getByRole('button',{name:'Open navigation'}));expect(screen.getByRole('button',{name:'Close navigation'}).getAttribute('aria-expanded')).toBe('true');await userEvent.click(screen.getAllByRole('link',{name:'About Us'})[0]);expect(screen.getByRole('heading',{level:1}).textContent).toBe('People at the heart of our purpose.');});
+ it.each(['/','/about','/services','/departments','/team','/facilities','/patients','/faq','/gallery','/news','/contact','/privacy','/disclaimer','/services/maternity','/departments/laboratory','/news/a-new-chapter'])('renders one main heading at %s',(route)=>{page(route);expect(screen.getAllByRole('heading',{level:1})).toHaveLength(1);});
+ it('renders ten FAQ entries',()=>{page('/faq');expect(document.querySelectorAll('details')).toHaveLength(10);fireEvent.click(document.querySelector('summary')!);});
+});

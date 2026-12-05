@@ -38,7 +38,7 @@ Use Node 22.12 or newer (Node 24 LTS recommended). From the repository root:
     npm run build
     npm run preview
 
-Development runs on http://127.0.0.1:5173 and production preview on http://127.0.0.1:4173. The build type-checks TypeScript, creates Vite assets, then generates all route HTML using React at build time. Deploy the dist directory only. The .prerender directory is a disposable, ignored build intermediate.
+Development runs on http://127.0.0.1:5173 and production preview on http://127.0.0.1:4173. The build type-checks TypeScript, creates Vite assets, then generates all route HTML using React at build time. It emits both directory index files and extensionless-compatible HTML aliases. Deploy the dist directory only. The .prerender directory is a disposable, ignored build intermediate.
 
 ## Folder structure
 
@@ -118,4 +118,4 @@ There is no patient data storage or backend. No contact channel is enabled witho
 
 ## Image credits
 
-Local representative photographs were sourced from Unsplash. Source image identifiers are recorded in scripts/assets.mjs; the homepage source is https://unsplash.com/photos/1576091160399-112ba8d25d1d (image asset: https://images.unsplash.com/photo-1576091160399-112ba8d25d1d). Representative photos are not hospital evidence. Review suitability and licence terms before replacing or republishing imagery in other contexts.
+Local representative photographs were sourced from Unsplash. Source image identifiers are recorded in scripts/assets.mjs and scripts/responsive-assets.mjs; the homepage asset source is https://images.unsplash.com/photo-1576091160399-112ba8d25d1d. Representative photos are not hospital evidence. Review suitability and licence terms before replacing or republishing imagery in other contexts.
